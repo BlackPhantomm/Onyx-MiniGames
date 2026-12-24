@@ -1,5 +1,5 @@
 description = "Onyx Minigames: skill checks any script can start with one call. Created by BlckPhantom"
-version = "0.1.0"
+version = "0.2.0"
 server_scripts = ["config.luau", "games.luau", "server.luau"]
 client_scripts = ["config.luau", "games.luau", "client.luau"]
 ui_page = "ui/index.html"
@@ -13,4 +13,10 @@ files = [
     "ui/games/relay.js",
     "ui/games/lift.js",
     "ui/games/mirror.js",
+    "ui/games/overload.js",
+    "ui/games/bore.js",
+    "ui/games/reels.js",
+    "ui/games/steady.js",
+    "ui/games/defuse.js",
+    "ui/games/sneak.js",
 ]

@@ -10,6 +10,12 @@ Games = {
     relay = { time = 30000, min = 800 },
     lift = { time = 25000, min = 1000 },
     mirror = { time = 35000, min = 500 },
+    overload = { time = 30000, min = 2000 },
+    bore = { time = 30000, min = 3000 },
+    reels = { time = 30000, min = 500 },
+    steady = { time = 25000, min = 2000 },
+    defuse = { time = 45000, min = 500 },
+    sneak = { time = 30000, min = 2000 },
 }
 
 -- What a script may ask for, made safe: a known game, a table of plain options,

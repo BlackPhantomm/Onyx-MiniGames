@@ -101,6 +101,34 @@ const bots = {
     };
     for (let n = 1; n <= 6 && !memory.plan; n++) memory.plan = search([], 0, n);
   },
+  overload: (s, { mouse }) => {
+    const c = s.cells.find((q) => q.level > 0.78);
+    if (c) mouse('mousedown', c.x, 200);
+  },
+  bore: (s, { mouse, memory }) => {
+    mouse('mousemove', (s.drift + 1) / 2 * 960, 300);
+    if (s.heat > 0.7) memory.cool = true; else if (s.heat < 0.25) memory.cool = false;
+    mouse(memory.cool ? 'mouseup' : 'mousedown', (s.drift + 1) / 2 * 960, 300);
+  },
+  reels: (s, { key }) => {
+    const r = s.reels.find((q) => !q.locked);
+    if (r && ((Math.round(r.pos) % s.LEN) + s.LEN) % s.LEN === r.want && Math.abs(r.pos - Math.round(r.pos)) < 0.25) key(' ');
+  },
+  steady: (s, { mouse }) => mouse('mousemove', 480 + Math.max(-1, Math.min(1, (-4 * s.x - 3 * s.v - s.push) / 3)) * 300, 300),
+  defuse: (s, { mouse, memory }) => {
+    memory.n = (memory.n || 0) + 1;
+    if (memory.n % 10 === 0) mouse('mousedown', 250, s.wires[s.order[s.done]].y);
+  },
+  sneak: (s, { mouse }) => {
+    const safe = (x, y) => {
+      for (let t = s.clock; t < s.clock + 0.5; t += 0.05) for (const l of s.lights) { const p = s.where(l, t); if (Math.hypot(p.x - x, p.y - y) < p.r + 16) return false; }
+      return true;
+    };
+    const { x, y } = s.me;
+    const way = [[1, 0], [1, -1], [1, 1], [0, 0], [0, -1], [0, 1], [-1, 0], [-1, -1], [-1, 1]].find(([dx, dy]) => y + dy * 30 > 20 && y + dy * 30 < 520 && safe(x + dx * 30, y + dy * 30));
+    if (!way || (!way[0] && !way[1])) return mouse('mouseup', x, y);
+    mouse('mousemove', x + way[0] * 80, y + way[1] * 80); mouse('mousedown', x + way[0] * 80, y + way[1] * 80);
+  },
 };
 
 for (const [name, play] of Object.entries(bots)) {

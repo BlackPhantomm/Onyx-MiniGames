@@ -20,6 +20,12 @@ nothing has been tested in the game.
 | `relay` | Hop through a network along links that switch on and off while a trace follows your path | hacks |
 | `lift` | Ease a wallet out of a swaying pocket, and freeze while they look | pickpocketing |
 | `mirror` | Flip mirrors until the beam reaches the receiver | laser grids, alarms |
+| `overload` | Keep every charging cell inside the band: vent too early and it drops out, too late and it blows | fuse boxes, power |
+| `bore` | Drill through a door, steering to stay on the vein and letting go before the bit burns out | vaults, safes, ATMs |
+| `reels` | Stop each spinning reel on its code sign, every one faster than the last | keypads, code locks |
+| `steady` | Tilt a beam to keep the charge on it while the floor shakes | explosives, carrying loot |
+| `defuse` | Work out the one order the notes allow, then cut the wires in it | bombs, alarms |
+| `sneak` | Walk a marker across the floor between moving lights | cameras, guards |
 
 Every game takes `time` (ms), `sound = false`, `intro = false` (skip the second that
 shows the name), `title`, and `freeze = false` (don't hold the player still). Its own
@@ -31,6 +37,12 @@ options, with what they are when you leave them out:
 - `relay`: `cols = 6`, `rows = 4`, `walls = 3`, `traceDelay = 2500` (ms), `traceStep = 650` (ms for each hop), `pulse = 1`
 - `lift`: `sway = 1`, `watch = 1` (how often they look), `width = 40`
 - `mirror`: `cols = 8`, `rows = 5`, `turns = 4`, `decoys = 4`
+- `overload`: `cells = 4`, `hold = 9000` (ms inside the band), `lives = 2`, `speed = 1`
+- `bore`: `depth = 1`, `heat = 1`, `wander = 1`
+- `reels`: `reels = 4`, `lives = 3`, `speed = 1`
+- `steady`: `survive = 12000` (ms), `gust = 1`
+- `defuse`: `wires = 4` (3 to 6), `lives = 2`
+- `sneak`: `lights = 4`, `speed = 1`, `radius = 62`
 
 ## Install
 
