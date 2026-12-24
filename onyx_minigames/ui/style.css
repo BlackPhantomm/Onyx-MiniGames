@@ -1,0 +1,62 @@
+/* Onyx Minigames. Created by BlckPhantom
+ * Look: the Onyx map-table style. One panel, one canvas, drawn at 1600x900 and
+ * scaled to the window. */
+:root {
+  --teal: #2ee6c8;
+  --amber: #ffb547;
+  --rose: #ff5d7d;
+  --text: #e9f3f1;
+  --muted: #93a9a6;
+  --ink: #03110e;
+  --font: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", "Inter", system-ui, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+  --a: var(--teal);
+  font-family: var(--font); color: var(--text); font-size: 15px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; overflow: hidden; width: 100%; height: 100%; user-select: none; }
+[hidden] { display: none !important; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+  transform-origin: 0 0; display: grid; place-items: center;
+}
+#panel {
+  width: 1008px; padding: 18px 24px 20px; position: relative;
+  background: linear-gradient(160deg, rgba(8, 30, 27, .94), rgba(3, 14, 12, .96));
+  border: 1px solid rgba(46, 230, 200, .28);
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  animation: in .28s cubic-bezier(.2, .9, .25, 1);
+}
+#panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(46, 230, 200, .035) 0 1px, transparent 1px 4px);
+}
+@keyframes in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+#panel.won { --a: var(--teal); border-color: var(--teal); }
+#panel.lost { --a: var(--rose); border-color: var(--rose); }
+
+header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+#tag { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; color: var(--a); opacity: .85; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; flex: 1; }
+#pips { display: flex; gap: 6px; }
+#pips i { width: 16px; height: 16px; background: rgba(147, 169, 166, .22); clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+#pips i.on { background: var(--teal); }
+#pips i.life { background: var(--amber); }
+#pips i.gone { background: rgba(255, 93, 125, .3); }
+
+#screen { position: relative; width: 960px; height: 540px; background: #020b0a; border: 1px solid rgba(147, 169, 166, .18); }
+canvas { display: block; width: 960px; height: 540px; cursor: crosshair; }
+#card {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px;
+  background: rgba(2, 11, 10, .82);
+}
+#card b { font-size: 44px; letter-spacing: .14em; text-transform: uppercase; color: var(--a); font-weight: 600; }
+#card p { color: var(--muted); font-size: 17px; max-width: 620px; line-height: 1.45; }
+
+footer { margin-top: 12px; display: grid; gap: 10px; }
+#hint { color: var(--muted); font-size: 14px; min-height: 20px; }
+#hint kbd { font-family: var(--mono); font-size: 12px; color: var(--text); border: 1px solid rgba(147, 169, 166, .4); padding: 1px 6px; margin: 0 2px; }
+#timer { height: 5px; background: rgba(147, 169, 166, .16); }
+#timer i { display: block; height: 100%; width: 100%; background: var(--a); transform-origin: 0 50%; }
+#timer.low i { background: var(--rose); }
